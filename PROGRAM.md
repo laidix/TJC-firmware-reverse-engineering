@@ -72,6 +72,23 @@ A changed program runs. Replacing one line by another of the same length and
 sealing the file with `tjc_checksums.reseal` is enough, there is no further
 check. Tested by turning the title bar rule off (`var_34=4421` at `0x4921`).
 
+## Turning the screen
+
+A TJC3224T132_011N shows 320 x 240 after these changes, tested with direction 1:
+
+| Where | Upright | Turned |
+|---|---|---|
+| `0x10` in header 1, 2 x 16 bit | 240, 320 | 320, 240 |
+| `0x14` in header 1 | 0 | 1 (90 degrees) or 3 (270 degrees) |
+| Page records, three times `0, 0, 240, 320, 239, 319` (16 bit) | | `0, 0, 320, 240, 319, 239` |
+| Panel setup in the program, `0036 0001 0000` | `0000` | `0060` for 1, `00A0` for 3 |
+| Resource 0, the start picture | 240 x 320 | 320 x 240, in the same slot |
+
+The values for the panel come from the ST7789 table in the file, which lists `00`,
+`60`, `C0` and `A0` for the four directions. Header 2 did not have to change. The
+other pictures and fonts work as they are. With direction 1 the knob is on the
+right.
+
 ## Consequences
 
 - New commands can take the place of ones that are not needed, such as `09`.
