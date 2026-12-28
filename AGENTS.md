@@ -131,8 +131,8 @@ Note every placeholder is RAW, which is why genuine RAW images number only 64.
 
 - **Partition table: `0x010000`** - 12 entries x 12 bytes, each
   `rel_offset(4) | size(4) | meta(4)`. File offset is `0x010000 + rel_offset`.
-  The largest entry is the Resources partition (entry 7, 7.1 MB); entry 8 is
-  user code.
+  The largest entry is the Resources partition (entry 7, 7.1 MB); entry 8 holds
+  the fonts. The menu program follows after it, see `PROGRAM.md`.
 - **Resource table: `0x38cf4`** (start of the Resources partition) - 24-byte
   entries, `magic(4) | id(4) | rel_offset(4) | width(2) | height(2) | size(4) | extra(4)`,
   with magic `0x0301600A` or `0x0301640A`. `rel_offset` is relative to the
@@ -278,7 +278,7 @@ What the file contains:
 | 4 | 1.5 KB | 5.40 | `syscom.bin` message strings ("Lcd Driver Update OK!"), see below |
 | 5, 6 | 3.3 / 9.3 KB | 6.5-6.9 | **ARM Cortex-M plugin blobs**, see below |
 | 7 | 7.1 MB | - | resources |
-| 8 | 54 KB | 6.64 | Nextion-VM user bytecode |
+| 8 | 54 KB | 6.64 | fonts (`tjc_fonts.py`) |
 
 ### The file DOES contain executable ARM code
 
@@ -492,8 +492,9 @@ prints "the display will restart" and it does), so it is not a substitute for
 updating a thumbnail live without disturbing the rest of the running UI. That
 remains what the rectangle-based `dwin_blit.py` approach is for.
 
-So the DWIN emulation sits in the panel's **resident kernel, which flashing a
-`.tft` does not replace**. The panel reports its own kernel version in the
+**Corrected 2026-12-28:** the DWIN emulation is a script in the `.tft` after all,
+stored after the fonts. See `PROGRAM.md` and `tjc_program.py`. The **resident
+kernel, which flashing a `.tft` does not replace**, only interprets it. The panel reports its own kernel version in the
 Nextion handshake reply:
 
 ```
@@ -708,7 +709,8 @@ better command, it is the only mechanism available.
   still holds the name/id `#define` list.
 - Header 2's obfuscation stream is not broken, so changes to the file *layout*
   (as opposed to in-place edits) are not yet possible.
-- The user code partition (entry 8) is only partly understood.
+- The names of some instructions of the menu program are guesses, see
+  `PROGRAM.md`.
 
 ## Dependencies
 

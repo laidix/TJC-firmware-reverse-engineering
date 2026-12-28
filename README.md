@@ -18,6 +18,7 @@ format is shared with it.
 | Firmware integrity | **solved** - four CRCs, all reproducible |
 | Rebuilding a firmware | **working** - in-place, layout preserving, re-sealed |
 | Fonts | list, extract, replace (`tjc_fonts.py`). A replaced font works on a real display |
+| Menu program | **readable**, all commands listed in [PROGRAM.md](PROGRAM.md) |
 | Flashed to hardware | **no - completely untested on a real display** |
 
 > The image data is **not encrypted**. What guards the file is a set of CRCs,
@@ -144,6 +145,8 @@ compressed.
 | `extract_all.py` | Extract assets, list the resource table |
 | `build_firmware.py` | Build a customised firmware from `assets/` |
 | `tjc_bootloader.py` | Dump firmware sections/partitions |
+| `tjc_fonts.py` | List, extract and replace fonts |
+| `tjc_program.py` | List the menu program |
 
 `test.tft` is kept as a second sample for future work, but the current tools do
 not parse it - its partition table yields no valid resource entries, so it is
