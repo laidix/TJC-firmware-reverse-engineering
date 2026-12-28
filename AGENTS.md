@@ -12,8 +12,8 @@ also working and has been verified on real hardware** - both the stock
 firmware and a custom rebuild have been flashed successfully via
 `tjc_serial_upload.py`.
 
-Fonts: see `tjc_fonts.py` (format in its docstring; replaced fonts not yet
-tested on hardware).
+Fonts: see `tjc_fonts.py` (format in its docstring; a replaced font
+has been flashed and works).
 
 ## Key files
 
