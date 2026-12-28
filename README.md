@@ -17,7 +17,7 @@ format is shared with it.
 | Encoder | **solved** - reproduces TJC's own output length and control bytes exactly |
 | Firmware integrity | **solved** - four CRCs, all reproducible |
 | Rebuilding a firmware | **working** - in-place, layout preserving, re-sealed |
-| Fonts | not parsed |
+| Fonts | list, extract, replace (`tjc_fonts.py`). Replaced fonts are not yet tested on hardware |
 | Flashed to hardware | **no - completely untested on a real display** |
 
 > The image data is **not encrypted**. What guards the file is a set of CRCs,

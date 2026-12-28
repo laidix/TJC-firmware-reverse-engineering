@@ -12,7 +12,8 @@ also working and has been verified on real hardware** - both the stock
 firmware and a custom rebuild have been flashed successfully via
 `tjc_serial_upload.py`.
 
-Not yet done: font parsing.
+Fonts: see `tjc_fonts.py` (format in its docstring; replaced fonts not yet
+tested on hardware).
 
 ## Key files
 
@@ -698,8 +699,8 @@ better command, it is the only mechanism available.
 
 ## Remaining work
 
-- Fonts (the section after the pictures) are unparsed; they appear to be a
-  straight copy of the corresponding `.zi` files.
+- Fonts (the section after the pictures) are `.zi` headers followed by the data
+  of all fonts. `tjc_fonts.py` decodes and replaces them.
 - `test.tft` is not parsed by the current tools (0 valid resource entries).
 - Resource id to icon-name mapping needs redoing against the corrected
   extraction. The old `icons.csv` / `matches.txt` / `full_mapping.txt` were
