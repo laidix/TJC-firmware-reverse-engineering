@@ -32,11 +32,11 @@ arrives. The program works through all waiting frames, then waits for the timer.
 | `40` | fg, bg | Colors for the following commands | tested |
 | `52` | - | Clear the screen with bg | tested |
 | `51` / `50` | x, y [, x, y ...] | One pixel, or connected lines, in fg / bg | |
-| `56` / `5D` | the same | The same in fg / bg | |
+| `56` / `5D` | the same | The same in fg / bg | `56` tested with 10 points |
 | `59` / `69` | x0, y0, x1, y1 | Frame in fg / bg | `59` tested |
 | `5B` / `5A` | x0, y0, x1, y1 | Filled rectangle in fg / bg | `5B` tested |
-| `09` | mode, distance, color, x0, y0, x1, y1 | Move an area. Low 4 bits of mode: 0 to 3 for the direction | |
-| `71` | picture (1 or 2 bytes), x0, y0, x1, y1, x, y | Draw a part of a picture at x, y | |
+| `09` | mode, distance, color, x0, y0, x1, y1 | Meant to move an area, by the operands. **No effect** in a test with modes 0 and 1 | tested |
+| `71` | picture (1 or 2 bytes), x0, y0, x1, y1, x, y | Draw a part of a picture at x, y. **Shows noise for compressed pictures**, it seems to read raw pixels | tested |
 | `97` | x, y, library (1), flag (1), number | Draw a picture from a library | tested |
 | `98` | x, y, mode (1), font (1), fg, bg, text | Text. Bit 6 of mode: with background | tested |
 | `14` / `15` | mode, fg, bg, digits, decimals, x, y, value | Number of 1, 2, 4 or 8 bytes | |
@@ -66,10 +66,14 @@ number. The result is limited to 0 to 6, so font 7 is never used.
 
 **Start.** The page begins with a full-screen picture at 0, 0.
 
+## Changing it
+
+A changed program runs. Replacing one line by another of the same length and
+sealing the file with `tjc_checksums.reseal` is enough, there is no further
+check. Tested by turning the title bar rule off (`var_34=4421` at `0x4921`).
+
 ## Consequences
 
-- The command set can be read from the file and, once the layout of the file can
-  be changed, extended.
-- `71` allows pictures that hold many small ones, and crops at any position.
+- New commands can take the place of ones that are not needed, such as `09`.
 - A graph needs one `56` frame with many points instead of one per segment. The
   size of the receive buffer limits its length and is not known.
