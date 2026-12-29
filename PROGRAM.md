@@ -17,6 +17,32 @@ guesses from the operands.
 This page describes what the program does. **Tested** means seen on a real
 TJC3224T132_011N. The others are only read from the program so far.
 
+## How it was found
+
+1. **Look for parts that are not compressed.** The entropy of the file is close to
+   8 bits per byte in the pictures and far lower in the last 90 KB, after the fonts.
+2. **Search there for text.** Pieces such as `=u[2]<<8+u[3]` show up, an expression
+   that joins two received bytes.
+3. **Apply the known encoding.** `TFT.md` describes the user code of Nextion files.
+   The same length and token format fits here.
+4. **Name the instructions.** Some are in `TFT.md`. The others follow from their
+   operands: x, y, width, height and a color can only be a fill.
+5. **Check the jumps.** With one wrong length, some of them would lead into the
+   middle of a line. All 101 lead to the start of one.
+6. **Change something visible** and flash it. Turning the title bar rule off changed
+   the color of a bar at the top from teal to orange.
+
+One line as an example, at `0x4921`:
+
+```
+0b 00 00 00   length: 11 bytes
+05 34 00 00 00   global variable 34
+3d   the character "="
+03 45 11 00 00   number 0x1145
+```
+
+which reads `var_34=4421`, the color of the title bar.
+
 ## Frame
 
 `AA`, command, data, `CC 33 C3 3C`. Numbers are 16 bit, high byte first.
