@@ -18,8 +18,9 @@ format is shared with it.
 | Firmware integrity | **solved** - four CRCs, all reproducible |
 | Rebuilding a firmware | **working** - in-place, layout preserving, re-sealed |
 | Fonts | list, extract, replace (`tjc_fonts.py`). A replaced font works on a real display |
-| Menu program | **readable**, all commands listed in [PROGRAM.md](PROGRAM.md) |
-| Flashed to hardware | **no - completely untested on a real display** |
+| Menu program | **readable and patchable**, all commands listed in [PROGRAM.md](PROGRAM.md) |
+| Turning the screen | 320 x 240 works, see [PROGRAM.md](PROGRAM.md#turning-the-screen) |
+| Flashed to hardware | **yes** - the stock file and rebuilt files, from microSD and over serial (`tjc_serial_upload.py`) |
 
 > The image data is **not encrypted**. What guards the file is a set of CRCs,
 > plus one obfuscated header that a layout-preserving edit never has to touch.
@@ -40,6 +41,10 @@ python3 build_firmware.py                       # assets/ -> tjc_custom.tft
 
 # verify any firmware
 python3 tjc_checksums.py tjc_custom.tft
+
+# fonts and the menu program
+python3 tjc_fonts.py --help
+python3 tjc_program.py tjc.tft
 ```
 
 Requires Python 3 and Pillow.
@@ -147,6 +152,11 @@ compressed.
 | `tjc_bootloader.py` | Dump firmware sections/partitions |
 | `tjc_fonts.py` | List, extract and replace fonts |
 | `tjc_program.py` | List the menu program |
+| `tjc_serial_upload.py` | Flash a `.tft` over serial (Nextion upload protocol v1.2) |
+| `tjc_dwin.py`, `dwin_protocol.py` | Talk to the panel with its DWIN style commands |
+| `dwin_blit.py`, `dwin_bench.py`, `thumb_raw16.py` | Draw pictures with those commands and time it on the panel |
+| `tjc_codeblobs.py` | Dump the ARM code blobs in partitions 5 and 6 |
+| `scratch_*.py` | One-off probes, described in `AGENTS.md` |
 
 `test.tft` is kept as a second sample for future work, but the current tools do
 not parse it - its partition table yields no valid resource entries, so it is
@@ -169,10 +179,16 @@ Earlier stages of this project were explored with OpenCode Zen's free models
 (MiniMax M2.5, Nemotron 3 Super, BigPickle). The compression format, the
 encoder and the firmware checksums were solved with Claude.
 
+## Used by
+
+[Tile UI](https://github.com/laidix/ender3-v3-se-tile-ui), a new interface for the
+Ender-3 V3 SE screen, builds its display files with these tools.
+
 ## Caveat
 
-None of this has been flashed to a real display. Before flashing, confirm the
-bootloader applies no further check beyond the four CRCs documented here.
+Rebuilt files have been flashed and run on a TJC3224T132_011N. Other panels and
+other firmware versions are untested. Keep the stock file: flashing it the same way
+brings back the original. You flash at your own risk.
 
 ## License
 
