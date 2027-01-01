@@ -108,6 +108,20 @@ of the short names (`09 nn 04`) one after another, each with the operands of a c
 No circle came from `02 03 05 07 08 09 0F 10 11 12 13 14 15 17`. They may need other
 operands.
 
+Measured with a command of our own that draws several circles, compared with filled
+rectangles, up to 11 in one command:
+
+| Shape | `cirs` or `cir` | Rectangles |
+|---|---|---|
+| Filled, 12 wide | 5.7 ms | 4.3 ms |
+| Filled, 44 wide | 5.8 ms | 14.2 ms |
+| Filled, 80 wide | 7.3 ms | 33.6 ms |
+| 4 filled, 12 wide each | 7.2 ms | 12.9 ms |
+| Outline, 80 wide | 7.7 ms | |
+
+The edges are not smoothed. Outlines inside each other leave gaps, so a thick ring is
+better drawn as a filled circle with a smaller one on top.
+
 The list also explains why command `09` of the stock program does nothing: it uses
 `move`, and that instruction does not exist for this series.
 
