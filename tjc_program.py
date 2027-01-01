@@ -24,10 +24,11 @@ import sys
 
 PARTITIONS = 0x10000
 FONTS = 8
-NAMES = {(0x00, 4): "unless", (0x01, 4): "pic", (0x06, 4): "cls",
+NAMES = {(0x00, 4): "unless", (0x01, 4): "pic", (0x04, 4): "cir",
+         (0x06, 4): "cls", (0x18, 4): "cirs",
          (0x0A, 4): "xpic", (0x0B, 4): "page", (0x0C, 4): "line",
          (0x0D, 4): "fill", (0x0E, 4): "number?", (0x16, 4): "xstr",
-         (0x19, 4): "receive?", (0x1A, 4): "set?", (0x1B, 4): "move?",
+         (0x19, 4): "receive?", (0x1A, 4): "set?", (0x1B, 4): "move",
          (0x05, 8): "copytext?", (0x0B, 8): "printh", (0x11, 8): "remove?",
          (0x19, 8): "lcdinit?"}
 OPS = {"1": "==", "2": "<", "3": ">", "4": "<=", "5": ">=", "6": "!="}

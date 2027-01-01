@@ -92,6 +92,25 @@ number. The result is limited to 0 to 6, so font 7 is never used.
 
 **Start.** The page begins with a full-screen picture at 0, 0.
 
+## Instructions the stock program does not use
+
+The language has more instructions than Creality uses, see the
+[list of UNUF](https://github.com/UNUF/nxt-doc/blob/main/Protocols/Full%20Instruction%20Set.md).
+It has the names, but not the numbers. A changed program tried the unused numbers
+of the short names (`09 nn 04`) one after another, each with the operands of a circle:
+`160,140,50,63488`. **Tested** on a TJC3224T132_011N:
+
+| Number | Instruction | Operands | Effect |
+|---|---|---|---|
+| `18` | `cirs` | x, y, radius, color | Filled circle |
+| `04` | `cir` | x, y, radius, color | Outline of a circle |
+
+No circle came from `02 03 05 07 08 09 0F 10 11 12 13 14 15 17`. They may need other
+operands.
+
+The list also explains why command `09` of the stock program does nothing: it uses
+`move`, and that instruction does not exist for this series.
+
 ## Changing it
 
 A changed program runs. Replacing one line by another of the same length and
