@@ -161,9 +161,10 @@ class Nextion:
                 if first:
                     first = False
                     # Computing the skip offset takes the device about a second.
-                    self.ser.timeout = 2
+                    self.ser.timeout = 5
                     reply = self.ser.read(5)
-                    self.ser.timeout = 0.5
+                    # Erasing its memory can keep the display busy for a while
+                    self.ser.timeout = 5
                     if len(reply) != 5 or reply[0] != SKIP:
                         raise RuntimeError(
                             f"first block: expected 0x08 + offset, got {reply!r}")
