@@ -139,9 +139,13 @@ class Nextion:
         print(f"Initiating upload at {self.upload_speed} baud... ", end="", flush=True)
         self.send_cmd(f"whmi-wris {file_size},{self.upload_speed},1")
 
+        # Changing the speed too early cuts the command off: at 9600 baud it is
+        # still on its way for 30 ms, and the adapter has a buffer of its own.
+        self.ser.flush()
+        time.sleep(0.05 + 40 * 10 / self.ser.baudrate)
         self.ser.close()
         self.ser.baudrate = self.upload_speed
-        self.ser.timeout = 0.5
+        self.ser.timeout = 1
         self.ser.open()
         self.ack()
         print("ready.")
